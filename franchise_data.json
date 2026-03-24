@@ -1,0 +1,191 @@
+{
+  "franchise": {
+    "slug": "waterloo-turf",
+    "name": "Waterloo Turf",
+    "corporate_contact": "James Cira"
+  },
+  "period_days": 90,
+  "generated_at": "2026-03-23T18:00:00Z",
+  "network_kpis": {
+    "location_count": 4,
+    "total_revenue": 487250.00,
+    "total_jobs_completed": 142,
+    "total_quotes_sent": 318,
+    "network_close_rate_pct": 44.7,
+    "avg_close_rate_pct": 43.5,
+    "close_rate_std_dev": 8.2,
+    "avg_job_size_network": 3431.34,
+    "total_monthly_run_rate": 162416.67,
+    "avg_monthly_revenue_per_location": 40604.17,
+    "top_location_by_revenue": "waterloo-scottsdale",
+    "underperforming_locations": ["waterloo-mesa"],
+    "leaderboard": [
+      {
+        "slug": "waterloo-scottsdale",
+        "name": "Waterloo Turf -- Scottsdale",
+        "revenue": 168400.00,
+        "close_rate": 52.3,
+        "avg_job_size": 3890.00
+      },
+      {
+        "slug": "waterloo-chandler",
+        "name": "Waterloo Turf -- Chandler",
+        "revenue": 141200.00,
+        "close_rate": 47.1,
+        "avg_job_size": 3650.00
+      },
+      {
+        "slug": "waterloo-gilbert",
+        "name": "Waterloo Turf -- Gilbert",
+        "revenue": 105850.00,
+        "close_rate": 41.8,
+        "avg_job_size": 3280.00
+      },
+      {
+        "slug": "waterloo-mesa",
+        "name": "Waterloo Turf -- Mesa",
+        "revenue": 71800.00,
+        "close_rate": 32.9,
+        "avg_job_size": 2905.00
+      }
+    ]
+  },
+  "locations": [
+    {
+      "slug": "waterloo-scottsdale",
+      "name": "Waterloo Turf -- Scottsdale",
+      "region": "AZ -- Scottsdale",
+      "account_name": "Waterloo Turf Scottsdale",
+      "city": "Scottsdale",
+      "province": "AZ",
+      "period_days": 90,
+      "kpis": {
+        "revenue": {
+          "total_invoiced": 178900.00,
+          "total_collected": 168400.00,
+          "monthly_run_rate": 56133.33
+        },
+        "jobs": {
+          "total": 52,
+          "completed": 44,
+          "active": 8,
+          "avg_job_size": 3890.00,
+          "monthly_run_rate": 14.7
+        },
+        "quotes": {
+          "total_sent": 86,
+          "approved": 45,
+          "close_rate_pct": 52.3,
+          "avg_quote_value": 4200.00,
+          "pipeline_value": 86400.00
+        },
+        "clients": {
+          "total": 312
+        }
+      },
+      "pulled_at": "2026-03-23T18:00:00Z"
+    },
+    {
+      "slug": "waterloo-chandler",
+      "name": "Waterloo Turf -- Chandler",
+      "region": "AZ -- Chandler",
+      "account_name": "Waterloo Turf Chandler",
+      "city": "Chandler",
+      "province": "AZ",
+      "period_days": 90,
+      "kpis": {
+        "revenue": {
+          "total_invoiced": 152300.00,
+          "total_collected": 141200.00,
+          "monthly_run_rate": 47066.67
+        },
+        "jobs": {
+          "total": 46,
+          "completed": 39,
+          "active": 7,
+          "avg_job_size": 3650.00,
+          "monthly_run_rate": 13.0
+        },
+        "quotes": {
+          "total_sent": 85,
+          "approved": 40,
+          "close_rate_pct": 47.1,
+          "avg_quote_value": 3950.00,
+          "pipeline_value": 71100.00
+        },
+        "clients": {
+          "total": 278
+        }
+      },
+      "pulled_at": "2026-03-23T18:00:00Z"
+    },
+    {
+      "slug": "waterloo-gilbert",
+      "name": "Waterloo Turf -- Gilbert",
+      "region": "AZ -- Gilbert",
+      "account_name": "Waterloo Turf Gilbert",
+      "city": "Gilbert",
+      "province": "AZ",
+      "period_days": 90,
+      "kpis": {
+        "revenue": {
+          "total_invoiced": 118200.00,
+          "total_collected": 105850.00,
+          "monthly_run_rate": 35283.33
+        },
+        "jobs": {
+          "total": 38,
+          "completed": 33,
+          "active": 5,
+          "avg_job_size": 3280.00,
+          "monthly_run_rate": 11.0
+        },
+        "quotes": {
+          "total_sent": 79,
+          "approved": 33,
+          "close_rate_pct": 41.8,
+          "avg_quote_value": 3600.00,
+          "pipeline_value": 54200.00
+        },
+        "clients": {
+          "total": 245
+        }
+      },
+      "pulled_at": "2026-03-23T18:00:00Z"
+    },
+    {
+      "slug": "waterloo-mesa",
+      "name": "Waterloo Turf -- Mesa",
+      "region": "AZ -- Mesa",
+      "account_name": "Waterloo Turf Mesa",
+      "city": "Mesa",
+      "province": "AZ",
+      "period_days": 90,
+      "kpis": {
+        "revenue": {
+          "total_invoiced": 82500.00,
+          "total_collected": 71800.00,
+          "monthly_run_rate": 23933.33
+        },
+        "jobs": {
+          "total": 31,
+          "completed": 26,
+          "active": 5,
+          "avg_job_size": 2905.00,
+          "monthly_run_rate": 8.7
+        },
+        "quotes": {
+          "total_sent": 68,
+          "approved": 24,
+          "close_rate_pct": 32.9,
+          "avg_quote_value": 3100.00,
+          "pipeline_value": 42800.00
+        },
+        "clients": {
+          "total": 189
+        }
+      },
+      "pulled_at": "2026-03-23T18:00:00Z"
+    }
+  ]
+}

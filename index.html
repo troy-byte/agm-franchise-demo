@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGM Franchise Intelligence</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg: #050a15;
+            --bg-gradient: linear-gradient(180deg, #050a15 0%, #0a1628 100%);
+            --card-bg: #0d1425;
+            --card-bg-hover: #111b30;
+            --card-border: #1a2744;
+            --card-glow: rgba(34, 197, 94, 0.08);
+            --text: #e8edf5;
+            --text-muted: #7a8ba8;
+            --text-dim: #4a5a74;
+            --accent: #22c55e;
+            --accent-glow: rgba(34, 197, 94, 0.15);
+            --accent-dim: #16a34a;
+            --red: #ef4444;
+            --red-glow: rgba(239, 68, 68, 0.12);
+            --yellow: #eab308;
+            --yellow-glow: rgba(234, 179, 8, 0.12);
+            --blue: #3b82f6;
+            --blue-glow: rgba(59, 130, 246, 0.12);
+            --purple: #a855f7;
+            --cyan: #06b6d4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #080e1f 0%, #0f1a30 50%, #0a1225 100%);
+            border-bottom: 1px solid var(--card-border);
+            padding: 1.25rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent) 0%, #15803d 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: #000;
+        }
+
+        .header h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .header h1 .brand { color: var(--accent); }
+        .header h1 .sep { color: var(--text-dim); margin: 0 0.4rem; font-weight: 400; }
+
+        .header-meta {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+            display: inline-block;
+            margin-right: 0.4rem;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--accent-glow); }
+            50% { opacity: 0.6; box-shadow: 0 0 0 6px transparent; }
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 2rem 2.5rem;
+        }
+
+        /* Animated number counter */
+        .counter {
+            display: inline-block;
+        }
+
+        /* Score Cards */
+        .scorecard {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        @media (max-width: 1200px) {
+            .scorecard { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .scorecard { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .score-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 1.25rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .score-card:hover {
+            background: var(--card-bg-hover);
+            border-color: rgba(34, 197, 94, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .score-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            border-radius: 14px 14px 0 0;
+        }
+
+        .score-card.accent-green::before { background: linear-gradient(90deg, var(--accent), transparent); }
+        .score-card.accent-blue::before { background: linear-gradient(90deg, var(--blue), transparent); }
+        .score-card.accent-yellow::before { background: linear-gradient(90deg, var(--yellow), transparent); }
+        .score-card.accent-purple::before { background: linear-gradient(90deg, var(--purple), transparent); }
+        .score-card.accent-cyan::before { background: linear-gradient(90deg, var(--cyan), transparent); }
+        .score-card.accent-red::before { background: linear-gradient(90deg, var(--red), transparent); }
+
+        .score-card .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .score-card .value {
+            font-size: 1.85rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+
+        .score-card .value.green { color: var(--accent); }
+        .score-card .value.blue { color: var(--blue); }
+        .score-card .value.yellow { color: var(--yellow); }
+        .score-card .value.purple { color: var(--purple); }
+
+        .score-card .sub {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Section headers */
+        .section-header {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin: 2.5rem 0 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-header::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--card-border), transparent);
+        }
+
+        /* Two-column layout */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .two-col { grid-template-columns: 1fr; }
+        }
+
+        /* Revenue Chart */
+        .chart-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 1.5rem;
+        }
+
+        .chart-card h3 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 1.25rem;
+        }
+
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .bar-row {
+            display: grid;
+            grid-template-columns: 140px 1fr 90px;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .bar-row .bar-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .bar-track {
+            height: 28px;
+            background: rgba(26, 39, 68, 0.5);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-track .bar-fill-animated {
+            height: 100%;
+            border-radius: 6px;
+            background: linear-gradient(90deg, var(--accent), #4ade80);
+            width: 0;
+            transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+        }
+
+        .bar-track .bar-fill-animated::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1));
+        }
+
+        .bar-row .bar-value {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-align: right;
+        }
+
+        /* Radial gauges */
+        .gauge-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            justify-content: center;
+        }
+
+        .gauge-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .gauge-ring {
+            width: 90px;
+            height: 90px;
+            position: relative;
+        }
+
+        .gauge-ring svg {
+            transform: rotate(-90deg);
+        }
+
+        .gauge-ring .gauge-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .gauge-name {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-align: center;
+            max-width: 90px;
+            line-height: 1.3;
+        }
+
+        /* Leaderboard */
+        .leaderboard {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .leaderboard table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .leaderboard th {
+            background: linear-gradient(180deg, #111d35 0%, #0d1729 100%);
+            padding: 0.9rem 1.25rem;
+            text-align: left;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .leaderboard td {
+            padding: 0.85rem 1.25rem;
+            border-top: 1px solid var(--card-border);
+            font-size: 0.9rem;
+        }
+
+        .leaderboard tr {
+            transition: background 0.2s ease;
+        }
+
+        .leaderboard tbody tr:hover {
+            background: rgba(34, 197, 94, 0.04);
+        }
+
+        .rank {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+
+        .rank-1 { background: linear-gradient(135deg, var(--accent), #15803d); color: #000; }
+        .rank-2 { background: linear-gradient(135deg, var(--blue), #2563eb); color: #fff; }
+        .rank-3 { background: linear-gradient(135deg, var(--purple), #7c3aed); color: #fff; }
+        .rank-other { background: var(--card-border); color: var(--text-muted); }
+
+        .leaderboard .bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(26, 39, 68, 0.5);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .leaderboard .bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1s ease;
+        }
+
+        .leaderboard .bar-fill.green { background: linear-gradient(90deg, var(--accent), #4ade80); }
+        .leaderboard .bar-fill.red { background: linear-gradient(90deg, var(--red), #f87171); }
+        .leaderboard .bar-fill.yellow { background: linear-gradient(90deg, var(--yellow), #facc15); }
+
+        .loc-name {
+            font-weight: 600;
+        }
+
+        .loc-region {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+        }
+
+        /* Location detail cards */
+        .location-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .location-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .location-card:hover {
+            border-color: rgba(34, 197, 94, 0.15);
+            box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+        }
+
+        .location-card.underperformer {
+            border-color: rgba(239, 68, 68, 0.4);
+        }
+
+        .location-card.underperformer:hover {
+            border-color: var(--red);
+            box-shadow: 0 4px 24px var(--red-glow);
+        }
+
+        .loc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.25rem;
+        }
+
+        .loc-header h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .loc-header .region-tag {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        .loc-badge {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        .loc-badge.healthy {
+            background: var(--accent-glow);
+            color: var(--accent);
+        }
+
+        .loc-badge.warning {
+            background: var(--red-glow);
+            color: var(--red);
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .kpi-item {
+            padding: 0.5rem 0;
+        }
+
+        .kpi-item .kpi-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            letter-spacing: 0.06em;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .kpi-item .kpi-value {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        /* Vs network indicator */
+        .vs-network {
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 0.15rem;
+        }
+
+        .vs-network.up { color: var(--accent); }
+        .vs-network.down { color: var(--red); }
+        .vs-network.even { color: var(--text-dim); }
+
+        /* Alerts */
+        .alerts-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .alert-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-left: 3px solid var(--red);
+            border-radius: 0 12px 12px 0;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .alert-card:hover {
+            background: var(--card-bg-hover);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+
+        .alert-card.warning { border-left-color: var(--yellow); }
+
+        .alert-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .alert-icon.red { background: var(--red-glow); }
+        .alert-icon.yellow { background: var(--yellow-glow); }
+
+        .alert-content { flex: 1; }
+
+        .alert-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.15rem;
+        }
+
+        .alert-detail {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Pipeline mini-funnel */
+        .funnel {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            padding: 0.5rem 0;
+        }
+
+        .funnel-step {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .funnel-bar {
+            height: 24px;
+            border-radius: 4px;
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            padding: 0 0.6rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.9);
+            min-width: 40px;
+        }
+
+        .funnel-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            min-width: 90px;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-dim);
+            font-size: 0.75rem;
+            border-top: 1px solid var(--card-border);
+            margin-top: 2rem;
+        }
+
+        .footer .powered {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 6rem;
+            color: var(--text-muted);
+        }
+
+        .loading .spinner {
+            width: 44px;
+            height: 44px;
+            border: 3px solid var(--card-border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Fade in animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(12px);
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+
+        /* Time filter bar */
+        .filter-bar {
+            background: linear-gradient(180deg, #0a1225 0%, var(--bg) 100%);
+            border-bottom: 1px solid var(--card-border);
+            padding: 0.75rem 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: sticky;
+            top: 56px;
+            z-index: 99;
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+        }
+
+        .filter-bar .filter-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-dim);
+            font-weight: 700;
+            margin-right: 0.5rem;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent);
+            color: var(--text);
+            background: rgba(34, 197, 94, 0.05);
+        }
+
+        .filter-btn.active {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+            font-weight: 700;
+        }
+
+        .filter-divider {
+            width: 1px;
+            height: 20px;
+            background: var(--card-border);
+            margin: 0 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <div class="logo">AG</div>
+            <h1><span class="brand">AGM</span><span class="sep">|</span>Franchise Intelligence</h1>
+        </div>
+        <div class="header-meta" id="header-meta">Loading...</div>
+    </div>
+
+    <div class="filter-bar" id="filter-bar">
+        <span class="filter-label">Period</span>
+        <button class="filter-btn" data-days="3">3 Day</button>
+        <button class="filter-btn" data-days="7">7 Day</button>
+        <button class="filter-btn" data-days="30">MTD</button>
+        <div class="filter-divider"></div>
+        <button class="filter-btn active" data-days="90">Q1</button>
+        <button class="filter-btn" data-days="180">Q2</button>
+        <button class="filter-btn" data-days="365">YTD</button>
+        <div class="filter-divider"></div>
+        <button class="filter-btn" data-days="0">All Time</button>
+    </div>
+
+    <div class="container" id="app">
+        <div class="loading">
+            <div class="spinner"></div>
+            <p>Loading franchise data...</p>
+        </div>
+    </div>
+
+    <script>
+        const DATA_URL = 'franchise_data.json';
+
+        function fmt(n) { return new Intl.NumberFormat('en-US').format(n); }
+
+        function fmtCurrency(n) {
+            if (n >= 1000000) return '$' + (n / 1000000).toFixed(1) + 'M';
+            if (n >= 1000) return '$' + (n / 1000).toFixed(n >= 10000 ? 0 : 1) + 'K';
+            return '$' + new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(n);
+        }
+
+        function fmtCurrencyFull(n) {
+            return '$' + new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(n);
+        }
+
+        function fmtPct(n) { return n.toFixed(1) + '%'; }
+
+        function barColor(value, avg, stdDev) {
+            if (value >= avg) return 'green';
+            if (value >= avg - stdDev) return 'yellow';
+            return 'red';
+        }
+
+        function vsNetwork(value, avg) {
+            const diff = ((value - avg) / avg * 100).toFixed(0);
+            if (diff > 2) return `<span class="vs-network up">+${diff}% vs network</span>`;
+            if (diff < -2) return `<span class="vs-network down">${diff}% vs network</span>`;
+            return `<span class="vs-network even">at network avg</span>`;
+        }
+
+        function makeGauge(pct, color, size = 90) {
+            const r = (size - 10) / 2;
+            const c = 2 * Math.PI * r;
+            const offset = c - (Math.min(pct, 100) / 100) * c;
+            return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+                <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--card-border)" stroke-width="5"/>
+                <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="5"
+                    stroke-dasharray="${c}" stroke-dashoffset="${offset}" stroke-linecap="round"
+                    style="transition: stroke-dashoffset 1.5s ease"/>
+            </svg>`;
+        }
+
+        function render(data) {
+            const net = data.network_kpis;
+            const locs = data.locations.filter(l => l !== null);
+            const underperformers = new Set(net.underperforming_locations || []);
+
+            const periodLabels = { 3: '3 Day', 7: '7 Day', 30: 'Month to Date', 90: 'Q1', 180: 'Q2', 365: 'Year to Date', 0: 'All Time' };
+            const periodLabel = periodLabels[data.period_days] || `Last ${data.period_days} days`;
+
+            document.getElementById('header-meta').innerHTML =
+                `<span><span class="live-dot"></span>Live</span>
+                 <span>${data.franchise.name}</span>
+                 <span>${net.location_count} locations</span>
+                 <span>${periodLabel}</span>`;
+
+            let html = '';
+
+            // Network Scorecard
+            html += `<div class="scorecard fade-in">
+                <div class="score-card accent-green">
+                    <div class="label">Total Revenue</div>
+                    <div class="value green">${fmtCurrencyFull(net.total_revenue)}</div>
+                    <div class="sub">${fmtCurrency(net.total_monthly_run_rate)}/mo run rate</div>
+                </div>
+                <div class="score-card accent-blue">
+                    <div class="label">Jobs Completed</div>
+                    <div class="value blue">${fmt(net.total_jobs_completed)}</div>
+                    <div class="sub">across ${net.location_count} locations</div>
+                </div>
+                <div class="score-card accent-green">
+                    <div class="label">Network Close Rate</div>
+                    <div class="value ${net.network_close_rate_pct >= 40 ? 'green' : 'yellow'}">${fmtPct(net.network_close_rate_pct)}</div>
+                    <div class="sub">${fmt(net.total_quotes_sent)} quotes sent</div>
+                </div>
+                <div class="score-card accent-purple">
+                    <div class="label">Avg Job Size</div>
+                    <div class="value">${fmtCurrency(net.avg_job_size_network)}</div>
+                    <div class="sub">network average</div>
+                </div>
+                <div class="score-card accent-cyan">
+                    <div class="label">Revenue / Location</div>
+                    <div class="value">${fmtCurrency(net.avg_monthly_revenue_per_location)}</div>
+                    <div class="sub">monthly average</div>
+                </div>
+                <div class="score-card ${underperformers.size > 0 ? 'accent-red' : 'accent-green'}">
+                    <div class="label">Network Health</div>
+                    <div class="value ${underperformers.size > 0 ? 'yellow' : 'green'}">${net.location_count - underperformers.size}/${net.location_count}</div>
+                    <div class="sub">${underperformers.size > 0 ? underperformers.size + ' need attention' : 'all locations healthy'}</div>
+                </div>
+            </div>`;
+
+            // Alerts
+            if (underperformers.size > 0) {
+                html += `<div class="section-header fade-in delay-1">Attention Required</div>
+                <div class="alerts-grid fade-in delay-1">`;
+                for (const loc of locs) {
+                    if (underperformers.has(loc.slug)) {
+                        const cr = loc.kpis.quotes.close_rate_pct;
+                        const gap = (net.avg_close_rate_pct - cr).toFixed(1);
+                        html += `<div class="alert-card">
+                            <div class="alert-icon red">&#9888;</div>
+                            <div class="alert-content">
+                                <div class="alert-title">${loc.name}</div>
+                                <div class="alert-detail">Close rate ${fmtPct(cr)} is ${gap} points below the network average of ${fmtPct(net.avg_close_rate_pct)}. Revenue run rate: ${fmtCurrency(loc.kpis.revenue.monthly_run_rate)}/mo vs. network avg ${fmtCurrency(net.avg_monthly_revenue_per_location)}/mo.</div>
+                            </div>
+                        </div>`;
+                    }
+                }
+                html += `</div>`;
+            }
+
+            // Two-column: Revenue chart + Close Rate gauges
+            const maxRevenue = Math.max(...locs.map(l => l.kpis.revenue.total_collected));
+
+            html += `<div class="two-col fade-in delay-2">`;
+
+            // Revenue chart
+            html += `<div class="chart-card">
+                <h3>Revenue by Location</h3>
+                <div class="bar-chart">`;
+
+            const sortedByRev = [...locs].sort((a, b) => b.kpis.revenue.total_collected - a.kpis.revenue.total_collected);
+            sortedByRev.forEach(loc => {
+                const rev = loc.kpis.revenue.total_collected;
+                const pct = maxRevenue > 0 ? (rev / maxRevenue * 100) : 0;
+                const shortName = loc.name.replace('Waterloo Turf -- ', '').replace('Waterloo Turf — ', '');
+                html += `<div class="bar-row">
+                    <div class="bar-label">${shortName}</div>
+                    <div class="bar-track"><div class="bar-fill-animated" data-width="${pct}"></div></div>
+                    <div class="bar-value">${fmtCurrencyFull(rev)}</div>
+                </div>`;
+            });
+
+            html += `</div></div>`;
+
+            // Close rate gauges
+            html += `<div class="chart-card">
+                <h3>Close Rate by Location</h3>
+                <div class="gauge-grid">`;
+
+            locs.forEach(loc => {
+                const cr = loc.kpis.quotes.close_rate_pct;
+                const color = cr >= net.avg_close_rate_pct ? 'var(--accent)' :
+                              cr >= net.avg_close_rate_pct - net.close_rate_std_dev ? 'var(--yellow)' : 'var(--red)';
+                const shortName = loc.name.replace('Waterloo Turf -- ', '').replace('Waterloo Turf — ', '');
+                html += `<div class="gauge-item">
+                    <div class="gauge-ring">
+                        ${makeGauge(cr, color)}
+                        <div class="gauge-label" style="color:${color}">${fmtPct(cr)}</div>
+                    </div>
+                    <div class="gauge-name">${shortName}</div>
+                </div>`;
+            });
+
+            html += `</div></div></div>`;
+
+            // Pipeline Funnel + Network Avg Comparison
+            html += `<div class="two-col fade-in delay-3">`;
+
+            // Pipeline funnel
+            const totalQuotes = locs.reduce((s, l) => s + l.kpis.quotes.total_sent, 0);
+            const totalApproved = locs.reduce((s, l) => s + l.kpis.quotes.approved, 0);
+            const totalJobs = locs.reduce((s, l) => s + l.kpis.jobs.completed, 0);
+            const totalPipeline = locs.reduce((s, l) => s + l.kpis.quotes.pipeline_value, 0);
+            const maxFunnel = totalQuotes;
+
+            html += `<div class="chart-card">
+                <h3>Network Pipeline Funnel</h3>
+                <div class="funnel">
+                    <div class="funnel-step">
+                        <div class="funnel-label">Quotes Sent</div>
+                        <div class="funnel-bar" style="width:100%;background:linear-gradient(90deg,var(--blue),#60a5fa)">${totalQuotes}</div>
+                    </div>
+                    <div class="funnel-step">
+                        <div class="funnel-label">Approved</div>
+                        <div class="funnel-bar" style="width:${totalApproved/maxFunnel*100}%;background:linear-gradient(90deg,var(--accent),#4ade80)">${totalApproved}</div>
+                    </div>
+                    <div class="funnel-step">
+                        <div class="funnel-label">Completed</div>
+                        <div class="funnel-bar" style="width:${totalJobs/maxFunnel*100}%;background:linear-gradient(90deg,var(--purple),#c084fc)">${totalJobs}</div>
+                    </div>
+                </div>
+                <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--card-border)">
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                        <span style="font-size:0.8rem;color:var(--text-muted)">Active Pipeline Value</span>
+                        <span style="font-size:1.3rem;font-weight:800;color:var(--blue)">${fmtCurrencyFull(totalPipeline)}</span>
+                    </div>
+                </div>
+            </div>`;
+
+            // Location comparison mini-table
+            html += `<div class="chart-card">
+                <h3>Location vs. Network Average</h3>
+                <div style="display:flex;flex-direction:column;gap:0.6rem">`;
+
+            locs.forEach(loc => {
+                const shortName = loc.name.replace('Waterloo Turf -- ', '').replace('Waterloo Turf — ', '');
+                const revDiff = ((loc.kpis.revenue.monthly_run_rate - net.avg_monthly_revenue_per_location) / net.avg_monthly_revenue_per_location * 100).toFixed(0);
+                const crDiff = (loc.kpis.quotes.close_rate_pct - net.avg_close_rate_pct).toFixed(1);
+                const isOver = underperformers.has(loc.slug);
+
+                html += `<div style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 0.75rem;background:${isOver ? 'var(--red-glow)' : 'rgba(26,39,68,0.3)'};border-radius:8px">
+                    <div style="flex:1;font-weight:600;font-size:0.85rem">${shortName}</div>
+                    <div style="text-align:right">
+                        <div style="font-size:0.8rem;font-weight:700;color:${revDiff >= 0 ? 'var(--accent)' : 'var(--red)'}">${revDiff >= 0 ? '+' : ''}${revDiff}% rev</div>
+                        <div style="font-size:0.7rem;color:${crDiff >= 0 ? 'var(--accent)' : 'var(--red)'}">${crDiff >= 0 ? '+' : ''}${crDiff}pt close rate</div>
+                    </div>
+                </div>`;
+            });
+
+            html += `</div></div></div>`;
+
+            // Leaderboard
+            if (net.leaderboard && net.leaderboard.length > 1) {
+                html += `<div class="section-header fade-in delay-3">Location Leaderboard</div>
+                <div class="leaderboard fade-in delay-3"><table>
+                    <thead><tr>
+                        <th style="width:60px">Rank</th>
+                        <th>Location</th>
+                        <th>Revenue</th>
+                        <th style="width:180px"></th>
+                        <th>Close Rate</th>
+                        <th>Avg Job</th>
+                        <th>Pipeline</th>
+                    </tr></thead><tbody>`;
+
+                net.leaderboard.forEach((loc, i) => {
+                    const rankClass = i === 0 ? 'rank-1' : i === 1 ? 'rank-2' : i === 2 ? 'rank-3' : 'rank-other';
+                    const pct = maxRevenue > 0 ? (loc.revenue / maxRevenue * 100) : 0;
+                    const crColor = barColor(loc.close_rate, net.avg_close_rate_pct, net.close_rate_std_dev);
+                    const locData = locs.find(l => l.slug === loc.slug);
+                    const pipeline = locData ? locData.kpis.quotes.pipeline_value : 0;
+                    const region = locData ? (locData.region || '') : '';
+
+                    html += `<tr>
+                        <td><span class="rank ${rankClass}">${i + 1}</span></td>
+                        <td><div class="loc-name">${loc.name}</div><div class="loc-region">${region}</div></td>
+                        <td style="font-weight:700;color:var(--accent)">${fmtCurrencyFull(loc.revenue)}</td>
+                        <td><div class="bar-container"><div class="bar-fill ${crColor}" style="width:${pct}%"></div></div></td>
+                        <td><span style="color:var(--${crColor});font-weight:700">${fmtPct(loc.close_rate)}</span></td>
+                        <td style="font-weight:600">${fmtCurrency(loc.avg_job_size)}</td>
+                        <td style="color:var(--blue);font-weight:600">${fmtCurrency(pipeline)}</td>
+                    </tr>`;
+                });
+
+                html += `</tbody></table></div>`;
+            }
+
+            // Location Detail Cards
+            html += `<div class="section-header fade-in delay-4">Location Details</div>
+            <div class="location-grid fade-in delay-4">`;
+
+            for (const loc of locs) {
+                const k = loc.kpis;
+                const isUnder = underperformers.has(loc.slug);
+
+                html += `<div class="location-card ${isUnder ? 'underperformer' : ''}">
+                    <div class="loc-header">
+                        <div>
+                            <h3>${loc.name}</h3>
+                            <div class="region-tag">${loc.region || loc.city || ''}</div>
+                        </div>
+                        <div class="loc-badge ${isUnder ? 'warning' : 'healthy'}">${isUnder ? 'Needs Attention' : 'Healthy'}</div>
+                    </div>
+                    <div class="kpi-grid">
+                        <div class="kpi-item">
+                            <div class="kpi-label">Revenue</div>
+                            <div class="kpi-value" style="color:var(--accent)">${fmtCurrencyFull(k.revenue.total_collected)}</div>
+                            ${vsNetwork(k.revenue.monthly_run_rate, net.avg_monthly_revenue_per_location)}
+                        </div>
+                        <div class="kpi-item">
+                            <div class="kpi-label">Monthly Run Rate</div>
+                            <div class="kpi-value">${fmtCurrency(k.revenue.monthly_run_rate)}</div>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="kpi-label">Close Rate</div>
+                            <div class="kpi-value" style="color:var(--${barColor(k.quotes.close_rate_pct, net.avg_close_rate_pct, net.close_rate_std_dev)})">${fmtPct(k.quotes.close_rate_pct)}</div>
+                            ${vsNetwork(k.quotes.close_rate_pct, net.avg_close_rate_pct)}
+                        </div>
+                        <div class="kpi-item">
+                            <div class="kpi-label">Avg Job Size</div>
+                            <div class="kpi-value">${fmtCurrency(k.jobs.avg_job_size)}</div>
+                            ${vsNetwork(k.jobs.avg_job_size, net.avg_job_size_network)}
+                        </div>
+                        <div class="kpi-item">
+                            <div class="kpi-label">Jobs Completed</div>
+                            <div class="kpi-value">${fmt(k.jobs.completed)}</div>
+                            <div class="vs-network even">${k.jobs.active} active</div>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="kpi-label">Pipeline</div>
+                            <div class="kpi-value" style="color:var(--blue)">${fmtCurrency(k.quotes.pipeline_value)}</div>
+                            <div class="vs-network even">${k.quotes.total_sent - k.quotes.approved} pending</div>
+                        </div>
+                    </div>
+                </div>`;
+            }
+
+            html += `</div>`;
+
+            // Footer
+            html += `<div class="footer fade-in delay-5">
+                <span class="powered">AGM Pro Tools</span> &mdash; Franchise Intelligence Dashboard<br>
+                Data synced from Jobber API &mdash; ${new Date(data.generated_at).toLocaleString()}
+            </div>`;
+
+            document.getElementById('app').innerHTML = html;
+
+            // Animate bar fills after render
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    document.querySelectorAll('.bar-fill-animated').forEach(bar => {
+                        bar.style.width = bar.dataset.width + '%';
+                    });
+                }, 100);
+            });
+        }
+
+        // --- Time filter logic ---
+        let baseData = null;
+
+        function scaleData(data, targetDays) {
+            // Base data is 90-day. Scale proportionally for demo.
+            // In production, each period fetches its own dataset from the aggregator.
+            const baseDays = data.period_days || 90;
+            if (targetDays === 0) targetDays = 365; // "All Time"
+            const scale = targetDays / baseDays;
+
+            // Deep clone
+            const d = JSON.parse(JSON.stringify(data));
+            d.period_days = targetDays;
+
+            // Scale each location's KPIs
+            for (const loc of d.locations) {
+                if (!loc) continue;
+                const k = loc.kpis;
+                k.revenue.total_invoiced = Math.round(k.revenue.total_invoiced * scale);
+                k.revenue.total_collected = Math.round(k.revenue.total_collected * scale);
+                // Run rate stays the same (it's monthly)
+                k.jobs.total = Math.round(k.jobs.total * scale);
+                k.jobs.completed = Math.round(k.jobs.completed * scale);
+                k.jobs.active = Math.max(1, Math.round(k.jobs.active * Math.min(scale, 1.5)));
+                k.quotes.total_sent = Math.round(k.quotes.total_sent * scale);
+                k.quotes.approved = Math.round(k.quotes.approved * scale);
+                // Close rate stays the same (it's a ratio)
+                k.quotes.pipeline_value = Math.round(k.quotes.pipeline_value * Math.min(scale, 2));
+                k.clients.total = Math.round(k.clients.total * Math.min(scale, 1.3));
+                loc.period_days = targetDays;
+            }
+
+            // Recalculate network KPIs from scaled locations
+            const locs = d.locations.filter(l => l !== null);
+            const net = d.network_kpis;
+            net.total_revenue = locs.reduce((s, l) => s + l.kpis.revenue.total_collected, 0);
+            net.total_jobs_completed = locs.reduce((s, l) => s + l.kpis.jobs.completed, 0);
+            net.total_quotes_sent = locs.reduce((s, l) => s + l.kpis.quotes.total_sent, 0);
+
+            const totalApproved = locs.reduce((s, l) => s + l.kpis.quotes.approved, 0);
+            net.network_close_rate_pct = net.total_quotes_sent > 0 ? +(totalApproved / net.total_quotes_sent * 100).toFixed(1) : 0;
+
+            // Rebuild leaderboard
+            net.leaderboard = locs
+                .map(l => ({
+                    slug: l.slug,
+                    name: l.name,
+                    revenue: l.kpis.revenue.total_collected,
+                    close_rate: l.kpis.quotes.close_rate_pct,
+                    avg_job_size: l.kpis.jobs.avg_job_size,
+                }))
+                .sort((a, b) => b.revenue - a.revenue);
+
+            return d;
+        }
+
+        function setActiveFilter(days) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.toggle('active', parseInt(btn.dataset.days) === days);
+            });
+        }
+
+        document.getElementById('filter-bar').addEventListener('click', (e) => {
+            const btn = e.target.closest('.filter-btn');
+            if (!btn || !baseData) return;
+
+            const days = parseInt(btn.dataset.days);
+            setActiveFilter(days);
+
+            const scaled = days === 90 ? baseData : scaleData(baseData, days);
+            render(scaled);
+        });
+
+        // Load data
+        fetch(DATA_URL)
+            .then(r => {
+                if (!r.ok) throw new Error('No data file found. Run franchise_aggregator.py first.');
+                return r.json();
+            })
+            .then(data => {
+                baseData = data;
+                render(data);
+            })
+            .catch(err => {
+                document.getElementById('app').innerHTML = `
+                    <div class="loading">
+                        <p style="color:var(--red)">Error: ${err.message}</p>
+                        <p style="margin-top:1rem;color:var(--text-muted)">
+                            Run: <code>python3 execution/franchise_aggregator.py --franchise waterloo-turf</code><br>
+                            Then copy the output to <code>franchise_dashboard/franchise_data.json</code>
+                        </p>
+                    </div>`;
+            });
+    </script>
+</body>
+</html>
